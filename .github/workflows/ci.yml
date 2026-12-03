@@ -1,0 +1,36 @@
+name: local-demo-ci
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fixture-pipeline-and-docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - name: Install runtime and test dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Test data contract, temporal split, leakage, batch/API parity
+        run: python -m pytest -q
+      - name: Run seeded synthetic pipeline and batch scoring
+        run: |
+          python -m mekong_mlops.synthetic --output /tmp/mekong-ci-fixture.csv
+          MLFLOW_TRACKING_URI=sqlite-local MEKONG_MLFLOW_DIR=artifacts/ci-mlflow \
+            python -m mekong_mlops.pipeline --data /tmp/mekong-ci-fixture.csv --output artifacts/ci --source-type fixture
+          python -m mekong_mlops.batch --input /tmp/mekong-ci-fixture.csv --output /tmp/mekong-ci-forecasts.csv --model artifacts/ci/model.joblib
+      - name: Build Docker image
+        run: docker build --tag mekong-mlops-demo:ci .
+      - name: Smoke test Docker API
+        run: |
+          docker run --detach --rm --name mekong-api-ci --publish 8000:8000 --read-only --tmpfs /tmp \
+            --env MEKONG_MODEL_PATH=/app/model/model.joblib \
+            --volume "$PWD/artifacts/ci/model.joblib:/app/model/model.joblib:ro" \
+            mekong-mlops-demo:ci
+          trap 'docker stop mekong-api-ci >/dev/null 2>&1 || true' EXIT
+          python scripts/smoke_container.py --input /tmp/mekong-ci-fixture.csv --url http://127.0.0.1:8000

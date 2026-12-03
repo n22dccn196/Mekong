@@ -1,0 +1,114 @@
+services:
+  mlflow:
+    build: .
+    image: mekong-mlops-local:milestone-2
+    command:
+      - mlflow
+      - server
+      - --host
+      - 0.0.0.0
+      - --port
+      - "5000"
+      - --backend-store-uri
+      - "sqlite:////app/artifacts/mlflow/mlflow.db"
+      - --default-artifact-root
+      - "file:///app/artifacts/mlflow/experiments"
+      - --serve-artifacts
+    ports:
+      - "127.0.0.1:5000:5000"
+    volumes:
+      - type: bind
+        source: ./artifacts/mlflow
+        target: /app/artifacts/mlflow
+    restart: unless-stopped
+
+  worker:
+    build: .
+    image: mekong-mlops-local:milestone-2
+    command:
+      - python
+      - -m
+      - mekong_mlops.worker
+    environment:
+      MEKONG_MRC_DB_PATH: /app/mrc/mrc.sqlite3
+      MEKONG_MRC_ARTIFACT_DIR: /app/mrc
+      MEKONG_MRC_COVERAGE_PATH: /app/mrc/station-coverage.json
+      MEKONG_MRC_TELEMETRY_AUTH_STATUS: HTTP_401_NO_AUTHORIZATION
+    volumes:
+      - type: bind
+        source: ./artifacts/mrc
+        target: /app/mrc
+    restart: unless-stopped
+  api:
+    build: .
+    image: mekong-mlops-local:milestone-2
+    environment:
+      MEKONG_REGISTRY_DIR: /app/registry
+      MEKONG_MLFLOW_URL: http://localhost:5000
+      MEKONG_PROMETHEUS_URL: http://localhost:9090
+      MEKONG_GRAFANA_URL: http://localhost:3000
+      MEKONG_MRC_DB_PATH: /app/mrc/mrc.sqlite3
+      MEKONG_MRC_COVERAGE_PATH: /app/mrc/station-coverage.json
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - type: bind
+        source: ./artifacts/registry
+        target: /app/registry
+      - type: bind
+        source: ./artifacts/mrc
+        target: /app/mrc
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+    restart: unless-stopped
+
+  prometheus:
+    image: prom/prometheus:v3.15.1
+    command:
+      - --config.file=/etc/prometheus/prometheus.yml
+      - --storage.tsdb.path=/prometheus
+      - --web.enable-lifecycle
+    ports:
+      - "127.0.0.1:9090:9090"
+    volumes:
+      - type: bind
+        source: ./monitoring/prometheus/prometheus.yml
+        target: /etc/prometheus/prometheus.yml
+        read_only: true
+      - type: bind
+        source: ./monitoring/prometheus/rules.yml
+        target: /etc/prometheus/rules.yml
+        read_only: true
+      - prometheus-data:/prometheus
+    depends_on:
+      - api
+    restart: unless-stopped
+
+  grafana:
+    image: grafana/grafana:13.3.0
+    environment:
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - grafana-data:/var/lib/grafana
+      - type: bind
+        source: ./monitoring/grafana/provisioning
+        target: /etc/grafana/provisioning
+        read_only: true
+      - type: bind
+        source: ./monitoring/grafana/dashboards
+        target: /var/lib/grafana/dashboards
+        read_only: true
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+volumes:
+  prometheus-data:
+  grafana-data:

@@ -1,0 +1,42 @@
+{
+  "data_scope": "synthetic_fixture_only",
+  "measured_date_utc": "2026-11-20",
+  "runner": {
+    "os": "Linux 7.0.0-42-generic x86_64",
+    "cpu": "12th Gen Intel(R) Core(TM) i7-12700H",
+    "logical_cpu_count": 20,
+    "memory_total_kb": 32577256,
+    "python": "3.12.3",
+    "docker_image": "mekong-mlops-demo:acceptance",
+    "docker_image_digest": "sha256:62644144f40a67f72440340c0d25c9fcd2e579b7d17a5aec588a29e88ad2dc94",
+    "docker_image_size_bytes": 668503378,
+    "api_transport": "HTTP loopback to local read-only container; model artifact mounted read-only"
+  },
+  "request": {
+    "method": "POST",
+    "path": "/v1/forecast",
+    "history_rows": 100,
+    "forecast_horizon_minutes": 15,
+    "warm_sequential_requests": 100
+  },
+  "status_checks": {
+    "health": 200,
+    "valid_forecast": 200,
+    "duplicate_timestamp": 422
+  },
+  "latency_ms": {
+    "cold_valid_request_including_model_load": 58.719,
+    "warm_mean": 12.785,
+    "warm_p50": 12.197,
+    "warm_p95": 15.936,
+    "invalid_duplicate_request": 14.955
+  },
+  "api_container_log_sample_ms": {
+    "valid_200": 56.629,
+    "invalid_422": 12.599
+  },
+  "limitations": [
+    "Single local workstation and loopback only; not a production load test.",
+    "One 100-observation request shape; no concurrency or network latency measured."
+  ]
+}

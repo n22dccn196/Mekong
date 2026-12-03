@@ -1,0 +1,4 @@
+services:
+  api:
+    ports:
+      - "${TAILSCALE_IP:?Set TAILSCALE_IP in .env}:8000:8000"

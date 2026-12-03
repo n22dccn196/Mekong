@@ -1,0 +1,42 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261120204758
+Username: DESKTOP-DO2361C\Admin
+RunAs User: DESKTOP-DO2361C\Admin
+Configuration Name: 
+Machine: DESKTOP-DO2361C (Microsoft Windows NT 10.0.19045.0)
+Host Application: powershell -NoProfile -ExecutionPolicy Bypass -File C:\Users\Admin\CodexProjects\MekongMLOps\scripts\windows_docker_acceptance.ps1
+Process ID: 13188
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+repo=C:\Users\Admin\CodexProjects\MekongMLOps
+branch=milestone-2-mlops-local head=d77a8a025793e583aff73d61ac463f1a2dc97568
+READY http://127.0.0.1:8000/health
+READY http://127.0.0.1:5000/health
+READY http://127.0.0.1:9090/-/ready
+READY http://127.0.0.1:3000/api/health
+
+ACTIVE_BEFORE=mekong-ridge-99054f2bd55878f4
+
+MLFLOW_RUN=f980f6fbf938415f8883795eb90d2693 STATUS=FINISHED MODEL=mekong-ridge-a688ca65e64d5a99
+PROMOTE=mekong-ridge-a688ca65e64d5a99 smoke=PASSED finite=True
+
+BATCH_API_PARITY=PASS delta=0 target=2024-01-13T12:00:00+00:00 model=mekong-ridge-a688ca65e64d5a99
+INVALID_ARTIFACT=REJECTED exit=2 active_preserved=mekong-ridge-a688ca65e64d5a99
+PS>TerminatingError(Invoke-RestMethod): "{"detail":"Duplicate station_id/timestamp records: 2 row(s); examples: SYN-01@2024-01-13T11:45:00+00:00, SYN-01@2024-01-13T11:45:00+00:00"}"
+INVALID_REQUEST=HTTP_422
+PROMETHEUS=PASS errors_422=1 alert=firing
+GRAFANA=PASS uid=mekong-local-api panels=4
+ROLLBACK=PASS restored=mekong-ridge-99054f2bd55878f4
+RECEIPT=reports\WINDOWS_DOCKER_ACCEPTANCE.json
+**********************
+Windows PowerShell transcript end
+End time: 20261120204824
+**********************

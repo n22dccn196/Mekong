@@ -1,0 +1,11 @@
+apiVersion: 1
+
+providers:
+  - name: Mekong local dashboards
+    orgId: 1
+    folder: Mekong MLOps
+    type: file
+    disableDeletion: true
+    editable: false
+    options:
+      path: /var/lib/grafana/dashboards

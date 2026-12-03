@@ -1,0 +1,13 @@
+{
+  "schema_version": 1,
+  "authorization_status": "NOT_AUTHORIZED",
+  "evidence_file": null,
+  "rights": {
+    "telemetry_read": false,
+    "forecast_training": false,
+    "forecast_display": false,
+    "historical_export": false,
+    "ffg_access": false
+  },
+  "stations": []
+}
