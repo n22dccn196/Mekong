@@ -1,0 +1,35 @@
+﻿**********************
+Windows PowerShell transcript start
+Start time: 20261120194922
+Username: DESKTOP-DO2361C\Admin
+RunAs User: DESKTOP-DO2361C\Admin
+Configuration Name: 
+Machine: DESKTOP-DO2361C (Microsoft Windows NT 10.0.19045.0)
+Host Application: powershell -NoProfile -File C:\Users\Admin\CodexProjects\MekongMLOps\scripts\windows_fixture_acceptance.ps1
+Process ID: 14920
+PSVersion: 5.1.19041.6456
+PSEdition: Desktop
+PSCompatibleVersions: 1.0, 2.0, 3.0, 4.0, 5.0, 5.1.19041.6456
+BuildVersion: 10.0.19041.6456
+CLRVersion: 4.0.30319.42000
+WSManStackVersion: 3.0
+PSRemotingProtocolVersion: 2.3
+SerializationVersion: 1.1.0.1
+**********************
+
+
+
+
+
+
+
+
+
+BENCHMARK source=fixture rows=4800 stations=4 folds=3 ridge_mae=0.013553580997332837 persistence_mae=0.015190043412817813 mlflow=LOGGED_AND_REGISTERED data_version=sha256:f0357c9388157ee97540769d05cbc04d563240c847e468333d26ade8cbb5e727
+BENCHMARK source=fixture rows=4800 stations=4 folds=3 ridge_mae=0.013321902495610641 persistence_mae=0.015036313468358285 mlflow=LOGGED_AND_REGISTERED data_version=sha256:c91f93077c9045f96e305f400dd07c04e1e79e7aba83c09c93e5433717b8541e
+ROLLBACK_ACTIVE_VERSION=mekong-ridge-99054f2bd55878f4
+WINDOWS_FIXTURE_ACCEPTANCE_PASS
+**********************
+Windows PowerShell transcript end
+End time: 20261120194949
+**********************

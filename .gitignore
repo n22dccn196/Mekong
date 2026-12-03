@@ -1,17 +1,31 @@
-# Python artifacts
-__pycache__/
-*.py[cod]
-*$py.class
-
-# Virtual environments
+# Local environments and test caches
 .venv/
 venv/
-env/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
 
-# Jupyter artifacts
-.ipynb_checkpoints/
+# User snapshots, model artifacts, and generated logs stay local
+data/
+artifacts/
+*.joblib
+*.pkl
+*.pickle
+*.csv
+!tests/fixtures/*.csv
+logs/
 
-# Editor/system artifacts
+# Per-host configuration and network bindings
+.env
+compose.tailscale.yaml
+
+# Editor and OS files
 .vscode/
 .DS_Store
 Thumbs.db
+
+# Local MRC rights and credential material
+/config/local/
+/secrets/
+*.mrc-auth.json

@@ -1,0 +1,12 @@
+groups:
+  - name: mekong-local-demo
+    rules:
+      - alert: MekongFixtureErrorTrafficDetected
+        expr: sum(increase(mekong_http_errors_total[1m])) > 0
+        for: 0s
+        labels:
+          severity: info
+          evidence: fixture
+        annotations:
+          summary: "A request error was observed in the local fixture demo"
+          description: "Acceptance sends one invalid forecast request to exercise this provisioned alert."

@@ -1,0 +1,48 @@
+{
+  "generated_at_utc": "2026-11-23T11:14:22Z",
+  "scope": "79-station Mekong catalog; 2D flood mapping and public release",
+  "source_matrix": "reports/HYDRAULIC_DOMAIN_AND_INPUT_GAP_MATRIX_2026-11-23.csv",
+  "source_matrix_sha256": "8CB3887A96C3BE8DD6597F9F7DFE4E30EA91B802F490935788C1534738B39AA4",
+  "domain_crosswalk": {
+    "status": "BLOCKED",
+    "stations": 79,
+    "assigned_domains": 0,
+    "assigned_coverage_polygons": 0,
+    "reason": "Authoritative station-to-reach topology and hydraulic domain polygons are not present."
+  },
+  "preview_api_catalog": {
+    "status": "PASS",
+    "rows": 79,
+    "unique_station_ids": 79,
+    "matches_matrix": true,
+    "latest_measurement_interval": "2026-11-23T11:00:00Z",
+    "successive_live_cycle_advances": 2,
+    "collector_last_run_utc": "2026-11-23T11:10:41Z",
+    "collector_last_result": 0,
+    "receipt": "artifacts/mrc/portfolio_demo/acceptance/2026-11-23/full-catalog-live-cycle-recheck-20261123T111422Z.json"
+  },
+  "preview_browser_acceptance": {
+    "status": "BLOCKED_USER_VISUAL_CHECK_REQUIRED",
+    "required": "Desktop and mobile screenshots or exact failed interaction for overview, station details, history and thresholds."
+  },
+  "live_2d_forecast_validation": {
+    "status": "BLOCKED",
+    "validated_package_available": false,
+    "full_scope_coverage": false,
+    "horizon_hours": null,
+    "input_to_result_minutes": null,
+    "independent_georeferenced_validation": false
+  },
+  "numeric_validation": {
+    "water_level_screening": "R2_AND_NSE_GE_0.65_SCREENING_ONLY",
+    "flood_extent_tolerance": "NOT_LOCKED",
+    "depth_tolerance": "NOT_LOCKED",
+    "holdout": "NOT_OPENED"
+  },
+  "public_release": {
+    "status": "HOLD",
+    "current_public_service": "UNCHANGED",
+    "release_requirements_met": false,
+    "reason": "Browser acceptance and a validated full-scope live 2D forecast of at least 6 hours within 30 minutes of valid new inputs are outstanding."
+  }
+}

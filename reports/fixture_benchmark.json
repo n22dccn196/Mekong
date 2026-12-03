@@ -1,0 +1,320 @@
+{
+  "pipeline_version": "0.1.0",
+  "data": {
+    "data_version": "sha256:f0357c9388157ee97540769d05cbc04d563240c847e468333d26ade8cbb5e727",
+    "input_records": 4800,
+    "usable_records": 4800,
+    "missing_water_level_records": 0,
+    "station_count": 4,
+    "stations": [
+      "SYN-01",
+      "SYN-02",
+      "SYN-03",
+      "SYN-04"
+    ],
+    "source_units": [
+      "m"
+    ],
+    "canonical_unit": "m",
+    "timestamp_start": "2024-01-01T00:00:00+00:00",
+    "timestamp_end": "2024-01-13T11:45:00+00:00"
+  },
+  "forecast": {
+    "frequency_minutes": 15,
+    "horizon_steps": 1,
+    "horizon_minutes": 15,
+    "unit": "m",
+    "feature_columns": [
+      "level_lag_0",
+      "level_lag_1",
+      "level_lag_4",
+      "level_lag_96",
+      "rolling_mean_4",
+      "rolling_mean_96"
+    ],
+    "point_in_time_rule": "All features are observations at or before origin_time; labels are at origin_time + horizon."
+  },
+  "sample_build": {
+    "supervised_samples": 4412,
+    "station_eligibility": [
+      {
+        "station_id": "SYN-01",
+        "usable_observations": 1200,
+        "eligible_samples": 1103,
+        "missing_exact_horizon_label": 1,
+        "insufficient_point_in_time_history": 96,
+        "status": "ELIGIBLE"
+      },
+      {
+        "station_id": "SYN-02",
+        "usable_observations": 1200,
+        "eligible_samples": 1103,
+        "missing_exact_horizon_label": 1,
+        "insufficient_point_in_time_history": 96,
+        "status": "ELIGIBLE"
+      },
+      {
+        "station_id": "SYN-03",
+        "usable_observations": 1200,
+        "eligible_samples": 1103,
+        "missing_exact_horizon_label": 1,
+        "insufficient_point_in_time_history": 96,
+        "status": "ELIGIBLE"
+      },
+      {
+        "station_id": "SYN-04",
+        "usable_observations": 1200,
+        "eligible_samples": 1103,
+        "missing_exact_horizon_label": 1,
+        "insufficient_point_in_time_history": 96,
+        "status": "ELIGIBLE"
+      }
+    ]
+  },
+  "evaluation": {
+    "status": "COMPLETE",
+    "requested_folds": 3,
+    "folds_generated": 3,
+    "folds_scored": 3,
+    "scored_station_count": 4,
+    "station_count_in_samples": 4,
+    "scored_station_fold_pairs": 12,
+    "expected_station_fold_pairs": 12,
+    "fold_generation_reason": null,
+    "overall": {
+      "ridge": {
+        "n": 3288,
+        "mae": 0.013553580997332861,
+        "rmse": 0.016866942504762564
+      },
+      "persistence": {
+        "n": 3288,
+        "mae": 0.015190043412817813,
+        "rmse": 0.018944769792269802
+      }
+    },
+    "per_station": [
+      {
+        "station_id": "SYN-01",
+        "folds_scored": 3,
+        "fold_ids": [
+          1,
+          2,
+          3
+        ],
+        "ridge": {
+          "n": 822,
+          "mae": 0.014038314683213897,
+          "rmse": 0.017239778725212297
+        },
+        "persistence": {
+          "n": 822,
+          "mae": 0.015521926451380518,
+          "rmse": 0.019279623829836605
+        }
+      },
+      {
+        "station_id": "SYN-02",
+        "folds_scored": 3,
+        "fold_ids": [
+          1,
+          2,
+          3
+        ],
+        "ridge": {
+          "n": 822,
+          "mae": 0.012893440665859865,
+          "rmse": 0.01611981204988098
+        },
+        "persistence": {
+          "n": 822,
+          "mae": 0.014750964821471703,
+          "rmse": 0.018108681722847086
+        }
+      },
+      {
+        "station_id": "SYN-03",
+        "folds_scored": 3,
+        "fold_ids": [
+          1,
+          2,
+          3
+        ],
+        "ridge": {
+          "n": 822,
+          "mae": 0.013898482023398011,
+          "rmse": 0.01742493516768847
+        },
+        "persistence": {
+          "n": 822,
+          "mae": 0.01569825823307262,
+          "rmse": 0.019694009037169287
+        }
+      },
+      {
+        "station_id": "SYN-04",
+        "folds_scored": 3,
+        "fold_ids": [
+          1,
+          2,
+          3
+        ],
+        "ridge": {
+          "n": 822,
+          "mae": 0.013384086616859678,
+          "rmse": 0.01665197649589823
+        },
+        "persistence": {
+          "n": 822,
+          "mae": 0.014789024145346412,
+          "rmse": 0.018658375310109634
+        }
+      }
+    ],
+    "folds": [
+      {
+        "fold": 1,
+        "train_samples": 1108,
+        "train_origin_start": "2024-01-02T00:00:00+00:00",
+        "train_origin_end": "2024-01-04T21:00:00+00:00",
+        "train_target_end": "2024-01-04T21:15:00+00:00",
+        "test_origin_start": "2024-01-04T21:30:00+00:00",
+        "test_origin_end": "2024-01-07T18:00:00+00:00",
+        "test_samples_available": 1096,
+        "status": "SCORED",
+        "station_coverage": [
+          {
+            "station_id": "SYN-01",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-02",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-03",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-04",
+            "status": "SCORED",
+            "test_samples": 274
+          }
+        ],
+        "metrics": {
+          "ridge": {
+            "n": 1096,
+            "mae": 0.013698020357198153,
+            "rmse": 0.016998523211451736
+          },
+          "persistence": {
+            "n": 1096,
+            "mae": 0.014943394973779342,
+            "rmse": 0.01854106012287839
+          }
+        }
+      },
+      {
+        "fold": 2,
+        "train_samples": 2208,
+        "train_origin_start": "2024-01-02T00:00:00+00:00",
+        "train_origin_end": "2024-01-07T17:45:00+00:00",
+        "train_target_end": "2024-01-07T18:00:00+00:00",
+        "test_origin_start": "2024-01-07T18:15:00+00:00",
+        "test_origin_end": "2024-01-10T14:45:00+00:00",
+        "test_samples_available": 1096,
+        "status": "SCORED",
+        "station_coverage": [
+          {
+            "station_id": "SYN-01",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-02",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-03",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-04",
+            "status": "SCORED",
+            "test_samples": 274
+          }
+        ],
+        "metrics": {
+          "ridge": {
+            "n": 1096,
+            "mae": 0.013565141190819268,
+            "rmse": 0.016977812240830642
+          },
+          "persistence": {
+            "n": 1096,
+            "mae": 0.015530136004145267,
+            "rmse": 0.01955562630135691
+          }
+        }
+      },
+      {
+        "fold": 3,
+        "train_samples": 3308,
+        "train_origin_start": "2024-01-02T00:00:00+00:00",
+        "train_origin_end": "2024-01-10T14:30:00+00:00",
+        "train_target_end": "2024-01-10T14:45:00+00:00",
+        "test_origin_start": "2024-01-10T15:00:00+00:00",
+        "test_origin_end": "2024-01-13T11:30:00+00:00",
+        "test_samples_available": 1096,
+        "status": "SCORED",
+        "station_coverage": [
+          {
+            "station_id": "SYN-01",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-02",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-03",
+            "status": "SCORED",
+            "test_samples": 274
+          },
+          {
+            "station_id": "SYN-04",
+            "status": "SCORED",
+            "test_samples": 274
+          }
+        ],
+        "metrics": {
+          "ridge": {
+            "n": 1096,
+            "mae": 0.013397581443981166,
+            "rmse": 0.01662183348856966
+          },
+          "persistence": {
+            "n": 1096,
+            "mae": 0.015096599260528833,
+            "rmse": 0.018722165390995294
+          }
+        }
+      }
+    ]
+  },
+  "training": {
+    "minimum_train_samples": 100,
+    "minimum_station_test_samples_per_fold": 8,
+    "preprocessing": "StandardScaler fit inside each training fold; Ridge(alpha=1.0).",
+    "model_version": "mekong-ridge-576b6952e2206cf6",
+    "model_trained": true,
+    "training_samples": 4412
+  }
+}

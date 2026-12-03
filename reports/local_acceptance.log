@@ -1,0 +1,29 @@
+Mekong MLOps local acceptance log
+Date: 2026-11-20 (Asia/Bangkok)
+Checkout under test: clean detached worktree at implementation commit 02dfd0c81471a231fe077fdb4cc786089d69303d
+Scope: seeded synthetic fixture only; no MRC or user snapshot was available.
+
+Commands and results
+- python3 -m venv .venv; .venv/bin/python -m pip install -r requirements-dev.txt: PASS from clean worktree with exact dependency versions.
+- .venv/bin/python -m pytest -q: PASS, 16 passed in 2.69s.
+- .venv/bin/python -m mekong_mlops.synthetic --output /tmp/mekong-clean-synthetic.csv: PASS, 4,800 rows, 4 synthetic stations, seed 20261120.
+- .venv/bin/python -m mekong_mlops.pipeline --data /tmp/mekong-clean-synthetic.csv --output artifacts/demo: PASS, COMPLETE, 4,412 supervised samples, 3/3 folds scored, 12/12 station-fold pairs scored, model trained.
+- .venv/bin/python -m mekong_mlops.batch --input /tmp/mekong-clean-synthetic.csv --output /tmp/mekong-clean-forecasts.csv --model artifacts/demo/model.joblib: PASS, 4 forecasts.
+- .venv/bin/python -m pip check: PASS, no broken requirements.
+- docker build --tag mekong-mlops-demo:acceptance .: PASS on retry. The first attempt hit a transient pip BrokenPipeError while downloading; retry succeeded without a source change.
+- docker run --read-only with read-only model mount; scripts/smoke_container.py: PASS. Health 200, valid forecast 200, duplicate timestamp 422; API logs recorded status and latency without request body.
+- Batch/API output parity: PASS in automated tests; identical artifact and history produce matching target time, value, model version, and data version.
+- Timestamp order: shuffled inputs were sorted and scored; duplicate station/timestamp rejected; missing history rejected; timezone-naive timestamps rejected; future observation rejected; future-value mutation did not change features at the earlier origin.
+
+Synthetic benchmark only
+- Ridge: MAE 0.013553580997332861 m, RMSE 0.016866942504762564 m, n=3,288.
+- Persistence: MAE 0.015190043412817813 m, RMSE 0.018944769792269802 m, n=3,288.
+- Data version: sha256:f0357c9388157ee97540769d05cbc04d563240c847e468333d26ade8cbb5e727.
+- Model version: mekong-ridge-576b6952e2206cf6.
+- Full metrics and fold boundaries: reports/fixture_benchmark.json.
+- Local API latency and machine details: reports/local_api_latency.json.
+
+Not run / not established
+- GitHub Actions has not been triggered; no remote write was performed.
+- Benchmark on original Mekong data remains CHƯA XÁC MINH.
+- No cloud deployment, production traffic, concurrency, or drift monitoring was tested.

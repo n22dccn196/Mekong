@@ -1,0 +1,36 @@
+{
+  "asset": "station-basemap.svg",
+  "generated_at_utc": "2026-11-23T02:24:52.503217Z",
+  "terms_url": "https://www.naturalearthdata.com/about/terms-of-use/",
+  "extent_wgs84": {
+    "west": 99.38799999999999,
+    "south": 9.084,
+    "east": 108.83324,
+    "north": 22.665969999999998
+  },
+  "projection": "Web Mercator y / longitude x; locator context only",
+  "not_for": [
+    "station-to-reach topology",
+    "surveyed cross-sections",
+    "observed flood extent",
+    "hydraulic modeled depth"
+  ],
+  "sources": [
+    {
+      "file": "ne_10m_admin_0_countries.zip",
+      "version": "Natural Earth 10m cultural vectors v5.1.1",
+      "url": "https://www.naturalearthdata.com/downloads/10m-cultural-vectors/",
+      "sha256": "ce1ac7036499a0edd641fbc093cd209a98f96a49d2eca8480aaacad35138a7f6"
+    },
+    {
+      "file": "ne_10m_rivers_lake_centerlines.zip",
+      "version": "Natural Earth 10m physical vectors v5.0.0",
+      "url": "https://www.naturalearthdata.com/downloads/10m-physical-vectors/",
+      "sha256": "ded71b01870855ccfe19b51f2ec14c9bb48fae23c0e9f3c11974d426433b5c38"
+    }
+  ],
+  "country_features": 6,
+  "river_features": 27,
+  "asset_bytes": 95996,
+  "asset_sha256": "fed0cdac0178cb27255bf3d36e44db84783d1c008c556fc5760cb57b7a05e544"
+}

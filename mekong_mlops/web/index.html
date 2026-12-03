@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mekong MRC monitoring & forecast</title>
+<style>
+:root{color-scheme:light;--ink:#193734;--muted:#5f7773;--line:#d7e3df;--paper:#f2f7f5;--panel:#fff;--teal:#086e65;--mint:#e2f2ed;--amber:#885a12;--red:#9b3434;--blue:#297b9b}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif}
+header{padding:26px max(20px,calc((100% - 1180px)/2));background:#123b38;color:white}h1{margin:0;font-size:clamp(25px,4vw,35px);letter-spacing:-.03em}header p{max-width:900px;margin:8px 0 0;color:#d9ebe7}
+main{width:min(1180px,calc(100% - 32px));margin:22px auto 52px}.topline{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.badge{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:99px;background:var(--mint);color:#14574f;font-size:12px;font-weight:800;text-transform:uppercase}.badge.warn{background:#fff1d8;color:var(--amber)}.badge.bad{background:#fde6e6;color:var(--red)}
+.card{padding:18px;border:1px solid var(--line);border-radius:14px;background:var(--panel);box-shadow:0 5px 20px #173d3910}.toolbar{display:grid;grid-template-columns:minmax(220px,1fr) auto minmax(180px,1.3fr);gap:12px;align-items:end}
+label{display:block;color:var(--muted);font-size:13px;font-weight:700;margin-bottom:5px}select,input{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:8px;background:white;color:var(--ink);font:inherit}
+button{border:0;border-radius:8px;padding:10px 14px;background:var(--teal);color:white;font:inherit;font-weight:750;cursor:pointer}button.secondary{background:white;color:var(--teal);border:1px solid var(--line)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:15px 0 0}.tabs button{border:1px solid var(--line);background:white;color:var(--ink)}.tabs button[aria-selected=true]{background:var(--teal);color:white}.panel{margin-top:14px}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px}.metric{padding:14px;border:1px solid var(--line);border-radius:10px;background:#fbfdfc}
+.label{font-size:11px;color:var(--muted);font-weight:800;letter-spacing:.06em;text-transform:uppercase}.value{font-size:19px;font-weight:800;overflow-wrap:anywhere;margin-top:5px}.note{font-size:13px;color:var(--muted)}
+h2{font-size:20px;margin:0 0 10px}h3{font-size:16px;margin:18px 0 8px}.columns{display:grid;grid-template-columns:1.45fr 1fr;gap:14px;margin-top:14px}
+.chart{width:100%;min-height:220px;border:1px solid var(--line);border-radius:10px;background:#fcfefd}table{width:100%;border-collapse:collapse;margin-top:10px}th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--line);font-size:13px}th{color:var(--muted);font-size:11px;text-transform:uppercase}
+.status-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.statusbox{border:1px solid var(--line);border-radius:10px;padding:14px}.callout{border-left:4px solid var(--amber);background:#fff9ee;padding:12px 14px;border-radius:6px;color:#594219;font-size:13px}
+.demo{margin-top:14px;border:1px dashed #b9c9c4;background:#f9fcfb}.demo-row{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:end}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#edf4f1;padding:12px;border-radius:8px;font-size:12px}
+[hidden]{display:none!important}.small{font-size:12px;color:var(--muted)}.alert-stack{margin:0 0 14px}.alert-layers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.alert-layer{border:1px solid var(--line);border-radius:10px;padding:12px;background:#fff}.alert-layer strong{display:block;margin-bottom:6px}.alert-layer .small{margin-top:5px}
+@media(max-width:850px){.alert-layers{grid-template-columns:1fr}.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.toolbar{grid-template-columns:1fr 1fr}.toolbar .source-box{grid-column:1/-1}.columns{grid-template-columns:1fr}}
+@media(max-width:520px){main{width:calc(100% - 20px)}.grid{grid-template-columns:1fr 1fr;gap:7px}.card{padding:13px}.status-grid{grid-template-columns:1fr}.toolbar{grid-template-columns:1fr}.toolbar .source-box{grid-column:auto}.demo-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><h1>Mekong · quan trắc và dự báo mực nước</h1><p>Dữ liệu bulletin công khai RFDMC của MRC được lưu theo ngày báo cáo. Telemetry HYCOS 15 phút và model MRC chưa khả dụng; giao diện giữ rõ trạng thái nguồn, độ trễ và dải chưa hiệu chuẩn.</p></header>
+<main>
+<section class="card alert-stack" aria-label="Ba lớp cảnh báo">
+<h2>Ba lớp cảnh báo (tách nguồn)</h2>
+<div id="alert-layers" class="alert-layers" aria-live="polite"><div class="alert-layer">Đang tải trạng thái lớp cảnh báo.</div></div>
+<p class="small">Không gửi cảnh báo ra ngoài phạm vi nội bộ. NCHMF được dùng làm tham chiếu trình bày.</p>
+</section>
+<div class="topline"><span id="source-badge" class="badge warn">Đang tải nguồn…</span><span id="freshness-badge" class="badge warn">Đang kiểm tra độ tươi…</span><span id="model-badge" class="badge bad">MRC model: chưa có</span></div>
+<section class="card toolbar" aria-label="Bộ chọn dùng chung">
+<div><label for="station">Trạm RFDMC</label><select id="station"><option>Đang tải danh sách trạm…</option></select></div>
+<button id="refresh" class="secondary">Làm mới dữ liệu</button><div class="source-box"><div class="label">Nguồn và thời điểm nhận</div><div class="note" id="source-detail">Đang tải…</div></div>
+</section>
+<nav class="tabs" role="tablist" aria-label="Chế độ xem">
+<button id="tab-live" role="tab" aria-selected="true" aria-controls="view-live">B&#7843;n tin MRC</button>
+<button id="tab-short" role="tab" aria-selected="false" aria-controls="view-short">Dự báo ngắn hạn</button>
+<button id="tab-daily" role="tab" aria-selected="false" aria-controls="view-daily">Dự báo theo ngày</button>
+</nav>
+<section id="view-live" class="panel" role="tabpanel" aria-labelledby="tab-live">
+<div class="grid">
+<div class="metric"><div class="label">Mực nước cuối</div><div class="value" id="live-level">—</div></div>
+<div class="metric"><div class="label">Ngày báo cáo</div><div class="value" id="live-date">—</div></div>
+<div class="metric"><div class="label">Độ tuổi phép đo</div><div class="value" id="live-age">—</div></div>
+<div class="metric"><div class="label">Cadence nguồn</div><div class="value" id="live-cadence">—</div></div>
+</div>
+<div class="columns"><div class="card"><h2>Lịch sử quan trắc trong bulletin</h2><svg id="live-chart" class="chart" viewBox="0 0 720 260" role="img" aria-label="Đồ thị quan trắc bulletin"></svg><p class="small">Ngày chỉ có độ phân giải theo ngày. Không suy ra giờ đo hoặc múi giờ.</p></div>
+<div class="card"><h2>Trạng thái nguồn</h2><div id="live-status" class="callout">Đang tải…</div><h3>Loại dữ liệu</h3><p class="note">MRC RFDMC public bulletin. Đây không phải HYCOS telemetry 15 phút.</p><p class="note">Forecast mới từ model local: <strong>tắt</strong> cho đến khi có dữ liệu đủ quyền, cadence và model đã kiểm chứng.</p></div></div>
+</section>
+<section id="view-short" class="panel" role="tabpanel" aria-labelledby="tab-short" hidden>
+<div class="card"><h2>Forecast ngắn hạn — model MRC local chưa sẵn sàng</h2><p class="note">Telemetry MRC chưa được cấp quyền; trạng thái LIVE_BLOCKED. Bulletin/replay không được dùng làm telemetry.</p><div id="short-status" class="status-grid"></div>
+<h3>Dải dự báo đã hiệu chuẩn</h3><div class="grid">
+<div class="metric"><div class="label">80% danh nghĩa</div><div class="value">NOT_CALIBRATED</div><div class="note">Coverage đo được: UNKNOWN</div></div>
+<div class="metric"><div class="label">95% danh nghĩa</div><div class="value">NOT_CALIBRATED</div><div class="note">Coverage đo được: UNKNOWN</div></div>
+<div class="metric"><div class="label">Model version</div><div class="value">UNKNOWN</div><div class="note">Không có model MRC được promote</div></div>
+<div class="metric"><div class="label">Nguồn dự báo</div><div class="value">BLOCKED</div><div class="note">Thiếu quyền telemetry và chuỗi 15 phút</div></div></div></div>
+<section id="fixture-demo" class="card demo" hidden><span class="badge warn">DEMO FIXTURE · không phải dữ liệu MRC</span><h2 style="margin-top:10px">Kiểm tra đường API bằng fixture</h2>
+<div class="demo-row"><div><label for="demo-level">Mực nước giả lập (m)</label><input id="demo-level" type="number" step="0.001" value="1.250"></div><button id="demo-run">Chạy fixture demo</button></div><pre id="demo-output">Fixture chỉ kiểm tra luồng kỹ thuật; không phải benchmark Mekong.</pre></section>
+</section>
+<section id="view-daily" class="panel" role="tabpanel" aria-labelledby="tab-daily" hidden>
+<div class="card"><h2>Dự báo theo ngày</h2><div id="daily-note" class="callout">Đang tải bulletin…</div>
+<div class="grid" style="margin-top:12px"><div class="metric"><div class="label">Local model +1 ngày</div><div class="value">NOT_RUN</div><div class="note">Chưa có chuỗi MRC daily đủ điều kiện</div></div>
+<div class="metric"><div class="label">Model version</div><div class="value">UNKNOWN</div><div class="note">Không có model MRC được promote</div></div>
+<div class="metric"><div class="label">Dải 80%</div><div class="value">NOT_CALIBRATED</div><div class="note">Coverage đo được: UNKNOWN</div></div>
+<div class="metric"><div class="label">Dải 95%</div><div class="value">NOT_CALIBRATED</div><div class="note">Coverage đo được: UNKNOWN</div></div></div>
+<div class="columns"><div><h3>Bulletin forecast do MRC công bố</h3><svg id="daily-chart" class="chart" viewBox="0 0 720 260" role="img" aria-label="Đồ thị bulletin forecast"></svg></div>
+<div><h3>Ngày mục tiêu và giá trị nguồn</h3><div id="daily-table"></div><p class="small">Đây là số liệu trong bulletin MRC, không phải kết quả Ridge/persistence local. Bulletin source version: UNKNOWN.</p></div></div></div>
+</section>
+<section class="card" style="margin-top:14px"><div class="label">Fixture demo và M2</div><p id="m2-detail" class="note">Đang kiểm tra API.</p><p class="small">MLflow, Prometheus và Grafana vẫn chạy cục bộ; metric MRC thật chưa tồn tại. Fixture không được trộn với coverage MRC.</p></section>
+</main>
+<script>
+const byId=id=>document.getElementById(id);
+const state={stations:[],selected:null,monitor:null,detail:null,coverage:null,apiStatus:null,alertLayers:null};
+const tabs=["live","short","daily"];
+function text(id,value){byId(id).textContent=value==null||value===""?"UNKNOWN":String(value);}
+function fmtLevel(value){return Number.isFinite(Number(value))?Number(value).toFixed(3)+" m":"NO DATA";}
+function fmtAge(days){return Number.isFinite(Number(days))?String(days)+" ngày":"UNKNOWN";}
+function setBadge(id,label,kind){const el=byId(id);el.textContent=label;el.className=("badge "+(kind||"")).trim();}
+async function json(url){const r=await fetch(url,{cache:"no-store"});if(!r.ok)throw new Error(url+": HTTP "+r.status);return r.json();}
+function renderLineChart(id,history,forecasts){
+ const svg=byId(id),w=720,h=260,pad=38;
+ const points=(history||[]).filter(x=>Number.isFinite(Number(x.water_level_m))).map(x=>({date:x.report_date,value:Number(x.water_level_m),kind:"obs"}))
+ .concat((forecasts||[]).filter(x=>Number.isFinite(Number(x.water_level_m))).map(x=>({date:x.target_date,value:Number(x.water_level_m),kind:"forecast"}))).sort((a,b)=>a.date.localeCompare(b.date));
+ if(!points.length){svg.innerHTML='<text x="28" y="50" fill="#5f7773" font-size="14">Chưa có điểm dữ liệu</text>';return;}
+ const vals=points.map(p=>p.value),min=Math.min.apply(null,vals),max=Math.max.apply(null,vals),span=Math.max(.001,max-min);
+ const px=i=>pad+i*(w-2*pad)/Math.max(1,points.length-1),py=v=>h-pad-(v-min)*(h-2*pad)/span;
+ let out="";
+ for(let i=0;i<4;i++){const yy=pad+i*(h-2*pad)/3;out+='<line x1="'+pad+'" y1="'+yy+'" x2="'+(w-pad)+'" y2="'+yy+'" stroke="#e1e9e6"/><text x="4" y="'+(yy+4)+'" fill="#607671" font-size="11">'+(max-i*span/3).toFixed(2)+'</text>';}
+ const obs=points.filter(p=>p.kind==="obs"),fc=points.filter(p=>p.kind==="forecast");
+ const path=arr=>arr.map(p=>px(points.indexOf(p))+","+py(p.value)).join(" ");
+ if(obs.length>1)out+='<polyline points="'+path(obs)+'" fill="none" stroke="#086e65" stroke-width="3"/>';
+ if(fc.length>1)out+='<polyline points="'+path(fc)+'" fill="none" stroke="#297b9b" stroke-width="3" stroke-dasharray="7 5"/>';
+ points.forEach(p=>{out+='<circle cx="'+px(points.indexOf(p))+'" cy="'+py(p.value)+'" r="4" fill="'+(p.kind==="obs"?"#086e65":"#297b9b")+'"><title>'+p.date+": "+p.value.toFixed(3)+' m</title></circle>';});
+ points.forEach((p,i)=>{if(points.length<9||i%Math.ceil(points.length/8)===0)out+='<text x="'+px(i)+'" y="'+(h-8)+'" text-anchor="middle" fill="#607671" font-size="10">'+p.date.slice(5)+'</text>';});
+ out+='<text x="50" y="18" fill="#086e65" font-size="12">● Quan trắc</text><text x="155" y="18" fill="#297b9b" font-size="12">● Bulletin forecast</text>';svg.innerHTML=out;
+}
+function renderShortStatus(){
+ const entry=(state.coverage?.stations||[]).find(s=>s.station_id===state.selected),data=entry?.short_term_forecast||{};
+ const rows=[["+1 bước",data["+1_step"]],["+1 giờ",data["+1_hour"]],["+6 giờ",data["+6_hours"]]];
+ byId("short-status").replaceChildren(...rows.map(pair=>{const box=document.createElement("div");box.className="statusbox";const b=document.createElement("strong");b.textContent=pair[0];const p=document.createElement("p");p.textContent=pair[1]||"UNKNOWN";const small=document.createElement("div");small.className="small";small.textContent="Không có dự báo mới";box.append(b,p,small);return box;}));
+}
+function renderDaily(){
+ const src=state.monitor?.source||{},forecasts=state.detail?.published_bulletin_forecasts||[],today=new Date().toISOString().slice(0,10),future=forecasts.filter(x=>x.target_date>=today);
+ text("daily-note",forecasts.length?("Nguồn MRC RFDMC bulletin, issue "+(src.latest_report_date||"UNKNOWN")+", freshness "+(src.freshness||"UNKNOWN")+". Giá trị do MRC công bố; model local không sinh dự báo."):(src.freshness==="STALE"?"Bulletin đã quá ngưỡng freshness; forecast bulletin ẩn và dự báo local bị dừng.":"Không có bulletin forecast khả dụng cho trạm này."));
+ renderLineChart("daily-chart",state.detail?.history||[],future);
+ if(!future.length){byId("daily-table").innerHTML='<p class="note">Chưa có forecast bulletin hợp lệ trong tương lai.</p>';return;}
+ const rows=future.map(x=>"<tr><td>"+x.target_date+"</td><td>"+fmtLevel(x.water_level_m)+"</td><td>MRC bulletin</td></tr>").join("");
+ byId("daily-table").innerHTML="<table><thead><tr><th>Ngày</th><th>Mực nước</th><th>Nguồn</th></tr></thead><tbody>"+rows+"</tbody></table>";
+}
+function renderLive(){
+ const src=state.monitor?.source||{},station=state.stations.find(s=>s.station_id===state.selected),obs=station?.observation;
+ text("live-level",fmtLevel(obs?.water_level_m));text("live-date",obs?.report_date||"UNKNOWN");text("live-age",fmtAge(src.measurement_age_days));text("live-cadence",src.source_cadence||"UNKNOWN");
+ const received=obs?.last_received_at_utc||src.last_success_at_utc||"UNKNOWN";
+ text("source-detail",(src.source_url||"MRC RFDMC bulletin")+" · nhận "+received+" · "+(src.measurement_time_semantics||"time semantics UNKNOWN"));
+ text("live-status",(src.freshness||"NO_DATA")+" · report date "+(src.latest_report_date||"UNKNOWN")+" · "+(src.measurement_age_days??"UNKNOWN")+" ngày · upstream "+(src.upstream_status||"UNKNOWN")+". Feed telemetry 15 phút chưa truy cập được.");
+ const sourceLabel=src.source_type==="public_bulletin_fetch"?"MRC RFDMC public bulletin fetch":src.source_type==="public_bulletin_replay"?"MRC RFDMC bulletin replay":"MRC bulletin source unknown";setBadge("source-badge",sourceLabel,"warn");const f=src.freshness||"NO_DATA";setBadge("freshness-badge",f+" · "+(src.measurement_age_days??"?")+" ngày",f==="STALE"?"bad":"warn");
+ renderLineChart("live-chart",state.detail?.history||[],[]);
+}
+function renderAlertLayers(data){
+ const root=byId("alert-layers"),names={mrc_official_bulletin:"Bản tin chính thức MRC",project_riverine:"Tín hiệu lũ sông do project tính",official_ffg:"FFG chính thức"};
+ const rows=data?.layers||[];
+ root.replaceChildren(...rows.map(layer=>{const box=document.createElement("div");box.className="alert-layer";const title=document.createElement("strong");title.textContent=names[layer.id]||layer.id;const status=document.createElement("div");status.textContent=layer.status||"UNKNOWN";const note=document.createElement("div");note.className="small";note.textContent=layer.is_live_telemetry===false?"Bản tin ngày; không phải telemetry live":layer.scope_reason||layer.product||"Không có tín hiệu đã kiểm chứng";box.append(title,status,note);return box;}));
+ if(!rows.length){root.textContent="Không có trạng thái lớp cảnh báo.";}
+}
+async function loadStation(){if(!state.selected)return;state.detail=await json("/api/mrc/monitor/"+encodeURIComponent(state.selected));renderLive();renderShortStatus();renderDaily();}
+async function loadAll(){
+ try{
+  const values=await Promise.all([json("/api/mrc/monitor"),json("/api/mrc/coverage"),json("/api/status"),json("/api/alerts/layers")]);
+  state.monitor=values[0];state.coverage=values[1];state.apiStatus=values[2];state.alertLayers=values[3];state.stations=state.monitor.stations||[];renderAlertLayers(state.alertLayers);
+  const select=byId("station"),old=state.selected;select.replaceChildren(...state.stations.map(s=>{const o=document.createElement("option");o.value=s.station_id;o.textContent=s.station_name+" ("+s.station_id+")";return o;}));
+  state.selected=state.stations.some(s=>s.station_id===old)?old:(state.stations[0]?.station_id||null);select.value=state.selected||"";
+  const fixture=state.apiStatus.source?.type==="fixture";setBadge("model-badge",fixture?"M2 active: DEMO FIXTURE":"MRC model: chưa có",fixture?"warn":"bad");
+  text("m2-detail",(state.apiStatus.source?.type||"UNKNOWN")+" · model "+(state.apiStatus.serving_model_version||"UNKNOWN")+" · benchmark "+(state.apiStatus.benchmark?.status||"UNKNOWN")+" · fixture chỉ là demo.");
+  byId("fixture-demo").hidden=!fixture;await loadStation();
+ }catch(error){text("live-status","Không tải được trạng thái API: "+error.message);setBadge("source-badge","API unavailable","bad");setBadge("freshness-badge","UNKNOWN","bad");}
+}
+tabs.forEach(name=>byId("tab-"+name).addEventListener("click",()=>tabs.forEach(other=>{const active=other===name;byId("tab-"+other).setAttribute("aria-selected",String(active));byId("view-"+other).hidden=!active;})));
+byId("station").addEventListener("change",async e=>{state.selected=e.target.value;await loadStation();});
+byId("refresh").addEventListener("click",loadAll);
+byId("demo-run").addEventListener("click",async()=>{
+ const out=byId("demo-output");out.textContent="Đang chạy fixture demo…";
+ try{
+  const status=state.apiStatus||await json("/api/status"),minimumHistoryObservations=Number(status.forecast_contract?.minimum_history_observations||97),step=15*60*1000;
+  const forecastAt=new Date(Math.floor(Date.now()/step)*step),level=Number(byId("demo-level").value),observations=[];
+  for(let i = minimumHistoryObservations - 1;i>=0;i--){const offset=-i;observations.push({timestamp:new Date(forecastAt.getTime()+offset*step).toISOString(),water_level:level+(Math.sin(offset/7)-Math.sin(0))*.018+offset*.00008,unit:"m"});}
+  observations[observations.length-1].water_level=level;
+  const response=await fetch("/v1/forecast",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({station_id:"DEMO-FIXTURE",forecast_at:forecastAt.toISOString(),observations})});
+  const body=await response.json();out.textContent=response.ok?JSON.stringify(Object.assign({label:"DEMO FIXTURE - not MRC"},body),null,2):"HTTP "+response.status+"\n"+(body.detail||JSON.stringify(body));
+ }catch(error){out.textContent="Fixture demo failed: "+error.message;}
+});
+loadAll();setInterval(loadAll,300000);
+</script>
+</body>
+</html>

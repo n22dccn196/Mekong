@@ -1,0 +1,72 @@
+--progress is a global compose flag, better use `docker compose --progress xx build ...
+ Image mekong-mlops-local:milestone-2 Building 
+ Image mekong-mlops-local:milestone-2 Building 
+#1 [internal] load local bake definitions
+#1 reading from stdin 1.03kB done
+#1 DONE 0.0s
+
+#2 [api internal] load build definition from Dockerfile
+#2 transferring dockerfile: 455B 0.0s done
+#2 DONE 0.0s
+
+#3 [mlflow internal] load metadata for docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#3 DONE 3.2s
+
+#4 [api internal] load .dockerignore
+#4 transferring context: 92B 0.0s done
+#4 DONE 0.0s
+
+#5 [mlflow 1/5] FROM docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b
+#5 resolve docker.io/library/python:3.12-slim@sha256:5e2bdb1b0d542d5039cffb8181c65930093949194a65c365dfb1b0fe13a4fa5b 0.0s done
+#5 DONE 0.0s
+
+#6 [api internal] load build context
+#6 transferring context: 42.00kB 0.1s done
+#6 DONE 0.1s
+
+#7 [api 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [api 3/5] COPY requirements.txt ./requirements.txt
+#8 CACHED
+
+#9 [api 4/5] RUN python -m pip install --no-cache-dir -r requirements.txt
+#9 CACHED
+
+#7 [mlflow 2/5] WORKDIR /app
+#7 CACHED
+
+#8 [mlflow 3/5] COPY requirements.txt ./requirements.txt
+#8 CACHED
+
+#10 [mlflow 5/5] COPY mekong_mlops ./mekong_mlops
+#10 DONE 0.0s
+
+#11 [mlflow] exporting to image
+#11 exporting layers 0.0s done
+#11 exporting manifest sha256:18ee585398dcaa496ea25c45135e68a7fb7a874e3b9c6502bee2c31e042b2a1f done
+#11 exporting config sha256:d7020f59b349e598d21a5517c618f6c267edceafa736cc3f51a1b23d4e0a1f49 0.0s done
+#11 exporting attestation manifest sha256:e5f7c696a8aa2bd1eb3a069315b035f5a1e1d173e8992b981555b16fd6ae71dd 0.0s done
+#11 exporting manifest list sha256:6fa02c8df1bf2f614edbd74a26ae6c62a7824aedd52cbea745948f4245653ec2
+#11 exporting manifest list sha256:6fa02c8df1bf2f614edbd74a26ae6c62a7824aedd52cbea745948f4245653ec2 0.0s done
+#11 naming to docker.io/library/mekong-mlops-local:milestone-2 done
+#11 unpacking to docker.io/library/mekong-mlops-local:milestone-2 0.0s done
+#11 DONE 0.1s
+
+#12 [api] exporting to image
+#12 exporting layers 0.0s done
+#12 exporting manifest sha256:bfebde765db055226225385a28e85b622ce57bc4615b6aeb9d8a68947604161a done
+#12 exporting config sha256:bd8d624098bf29d81161e11113fff2bd693faad7c234df6e268b5eb12615b480 0.0s done
+#12 exporting attestation manifest sha256:c3a94b5511617cfb50ac57474e3d3a4c68c8cfb324a0f8e8d31029aa3c97e00a 0.0s done
+#12 exporting manifest list sha256:1ba1f732434753b53746fef6829c171ad5043387748589b3a4b2d11b4f701c38 0.0s done
+#12 naming to docker.io/library/mekong-mlops-local:milestone-2 done
+#12 unpacking to docker.io/library/mekong-mlops-local:milestone-2 0.0s done
+#12 DONE 0.2s
+
+#13 [mlflow] resolving provenance for metadata file
+#13 DONE 0.0s
+
+#14 [api] resolving provenance for metadata file
+#14 DONE 0.0s
+ Image mekong-mlops-local:milestone-2 Built 
+ Image mekong-mlops-local:milestone-2 Built 

@@ -1,0 +1,16 @@
+﻿{
+    "artifact_sha256":  "d41e247513679d55e7f4bef4eaa890fc351eff2dc53b30097caddd3244c2216f",
+    "event":  "rollback",
+    "model_version":  "mekong-ridge-99054f2bd55878f4",
+    "previous_model_version":  "mekong-ridge-a688ca65e64d5a99",
+    "smoke":  {
+                  "finite_prediction":  true,
+                  "forecast_horizon_minutes":  15,
+                  "input_data_version":  "sha256:6870dd61aceeeb697163f46857c200456a4194318f41ce6104f8ce57801bc2a5",
+                  "stations_checked":  4,
+                  "status":  "PASSED"
+              },
+    "source_type":  "fixture",
+    "status":  "PASSED",
+    "timestamp_utc":  "2026-11-20T13:48:24.667047+00:00"
+}

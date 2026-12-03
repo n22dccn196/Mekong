@@ -1,0 +1,8 @@
+﻿{
+    "protocol_version":  "mrc-water-level-v1",
+    "status":  "LOCKED_BEFORE_HOLDOUT",
+    "protocol_file":  "MRC_MODEL_PROTOCOL_V1.md",
+    "protocol_sha256":  "f9a16a1c90a4437bf7b76620cde58ab0993977d874344317feba9d74ecc85d8c",
+    "locked_at_utc":  "2026-11-20T16:45:10.1433935Z",
+    "holdout_status":  "NOT_OPENED_NO_ELIGIBLE_MRC_HISTORY"
+}

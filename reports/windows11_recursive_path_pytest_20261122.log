@@ -1,0 +1,12 @@
+...............................................                          [100%]
+============================== warnings summary ===============================
+tests/test_api_batch.py::test_batch_and_api_return_identical_forecast
+  D:\CodexProjects\MekongMLOps\.venv\Lib\site-packages\mlflow\store\tracking\sqlalchemy_store.py:356: SADeprecationWarning: The ``noload`` loader strategy is deprecated and will be removed in a future release.  This option produces incorrect results by returning ``None`` for related items. (deprecated since: 2.1)
+    sqlalchemy.orm.configure_mappers()
+
+tests/test_api_batch.py::test_batch_and_api_return_identical_forecast
+  D:\CodexProjects\MekongMLOps\.venv\Lib\site-packages\mlflow\utils\file_utils.py:304: DeprecationWarning: codecs.open() is deprecated. Use open() instead.
+    with codecs.open(filename, mode="w", encoding=ENCODING) as handle:
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+47 passed, 2 warnings in 14.50s

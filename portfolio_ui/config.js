@@ -1,0 +1,1 @@
+window.MEKONG_API_BASE = "";
